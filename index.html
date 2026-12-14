@@ -25,7 +25,7 @@
     /* MOLDURA PISCA-PISCA NATALINA */
     .moldura-natal {
       position: relative;
-      border: 6px double #1E3A24; /* Verde pinheiro */
+      border: 6px double #1E3A24;
       border-radius: 24px;
       padding: 24px;
       background: #0D1B3E;
@@ -110,16 +110,6 @@
       0% { background: #4C1D95; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
       100% { background: #A78BFA; box-shadow: 0 0 14px #8B5CF6, 0 0 25px #8B5CF6; }
     }
-
-    /* Efeito de Neve caindo sutil */
-    .neve-container {
-      position: absolute;
-      top: 0; left: 0; width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 5;
-      overflow: hidden;
-      opacity: 0.3;
-    }
   </style>
 </head>
 <body>
@@ -152,7 +142,7 @@
     </div>
 
     <!-- CABEÇALHO FESTIVO -->
-    <div class="text-center py-6 relative z-10">
+    <div class="text-center pt-6 pb-4 relative z-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-bold uppercase tracking-wider mb-2">
         🎄 DEI • SEMEC Teresina
       </div>
@@ -162,51 +152,23 @@
       <p class="text-sm text-amber-200/90 font-medium">
         ✨ Registros e Momentos Inclusivos • Celebração & Memórias 2026/2027 🎅
       </p>
+
+      <!-- FILTROS RÁPIDOS -->
+      <div class="flex flex-wrap justify-center gap-2 mt-5" id="filtros">
+        <button onclick="filtrarFotos('todas')" data-filtro="todas" class="btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-red-600 text-white shadow transition">
+          Todas (11)
+        </button>
+        <button onclick="filtrarFotos('equipe')" data-filtro="equipe" class="btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition">
+          Equipe DEI (5)
+        </button>
+        <button onclick="filtrarFotos('eventos')" data-filtro="eventos" class="btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition">
+          Eventos & Reuniões (6)
+        </button>
+      </div>
     </div>
 
-    <!-- CONTEÚDO DAS FOTOS (Pode substituir pelas suas fotos ou usar esta estrutura) -->
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6 relative z-10">
-      
-      <!-- CARD FOTO 1 -->
-      <div class="bg-slate-900/60 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-red-500/50 transition-all hover:scale-[1.02] duration-300">
-        <div class="aspect-video bg-slate-800 relative flex items-center justify-center text-slate-500">
-          <span class="text-3xl">📸</span>
-          <!-- <img src="URL_DA_SUA_FOTO" class="w-full h-full object-cover" /> -->
-        </div>
-        <div class="p-4">
-          <span class="text-[10px] font-bold text-amber-400 uppercase">AEE • Unidades</span>
-          <h3 class="text-sm font-bold text-white mt-1">Atividades Adaptadas de Natal</h3>
-          <p class="text-xs text-slate-400 mt-1">Interação e oficinas lúdicas com os estudantes.</p>
-        </div>
-      </div>
-
-      <!-- CARD FOTO 2 -->
-      <div class="bg-slate-900/60 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-emerald-500/50 transition-all hover:scale-[1.02] duration-300">
-        <div class="aspect-video bg-slate-800 relative flex items-center justify-center text-slate-500">
-          <span class="text-3xl">📸</span>
-          <!-- <img src="URL_DA_SUA_FOTO" class="w-full h-full object-cover" /> -->
-        </div>
-        <div class="p-4">
-          <span class="text-[10px] font-bold text-emerald-400 uppercase">Formação DEI</span>
-          <h3 class="text-sm font-bold text-white mt-1">Encontro de Encerramento 2026</h3>
-          <p class="text-xs text-slate-400 mt-1">Equipe técnica e profissionais da Inclusão.</p>
-        </div>
-      </div>
-
-      <!-- CARD FOTO 3 -->
-      <div class="bg-slate-900/60 border border-slate-700/50 rounded-2xl overflow-hidden hover:border-amber-500/50 transition-all hover:scale-[1.02] duration-300">
-        <div class="aspect-video bg-slate-800 relative flex items-center justify-center text-slate-500">
-          <span class="text-3xl">📸</span>
-          <!-- <img src="URL_DA_SUA_FOTO" class="w-full h-full object-cover" /> -->
-        </div>
-        <div class="p-4">
-          <span class="text-[10px] font-bold text-amber-400 uppercase">Atendimento Bilíngue</span>
-          <h3 class="text-sm font-bold text-white mt-1">Celebração em Libras</h3>
-          <p class="text-xs text-slate-400 mt-1">Integração dos estudantes e intérpretes TILS.</p>
-        </div>
-      </div>
-
-    </div>
+    <!-- GRADE DE FOTOS (RENDERIZADA AUTOMATICAMENTE) -->
+    <div id="galeria-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-4 mb-4 relative z-10"></div>
 
     <!-- CORDÃO DE PISCA-PISCA INFERIOR -->
     <div class="cordao-luzes-bottom">
@@ -233,5 +195,214 @@
     </div>
 
   </div>
+
+  <!-- MODAL LIGHTBOX PARA AMPLIAR FOTO -->
+  <div id="lightbox" onclick="fecharLightbox(event)" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+      <button onclick="fecharLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-red-600 flex items-center justify-center text-lg font-bold transition z-10">
+        ✕
+      </button>
+      <div class="bg-black flex items-center justify-center max-h-[78vh]">
+        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto object-contain" />
+      </div>
+      <div class="p-4 flex items-center justify-between bg-slate-900 border-t border-slate-800">
+        <div>
+          <span id="lightbox-tag" class="text-[10px] font-bold text-amber-400 uppercase"></span>
+          <h3 id="lightbox-titulo" class="text-base font-bold text-white"></h3>
+          <p id="lightbox-desc" class="text-xs text-slate-400"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const fotos = [
+      {
+        id: "1ApXjq2cxr191g0GVAbGXH8b4ra8KlcKF",
+        grupo: "equipe",
+        tag: "Equipe DEI • Coordenação",
+        corTag: "text-amber-400",
+        bordaHover: "hover:border-amber-500/60",
+        titulo: "Thayne Freitas",
+        descricao: "Coordenação de Educação Especial e Inclusiva • SEMEC Teresina."
+      },
+      {
+        id: "1jRVXVyk-23k7BcuNTLjlqpdBL_WNAst7",
+        grupo: "equipe",
+        tag: "Equipe DEI",
+        corTag: "text-emerald-400",
+        bordaHover: "hover:border-emerald-500/60",
+        titulo: "César Dias",
+        descricao: "Equipe técnica e monitoramento • DEI / SEMEC Teresina."
+      },
+      {
+        id: "1nyYKMWBDUzCcPnwuTvsZk3YoymmGDpJ-",
+        grupo: "equipe",
+        tag: "Equipe DEI",
+        corTag: "text-red-400",
+        bordaHover: "hover:border-red-500/60",
+        titulo: "Ana Beatryz",
+        descricao: "Equipe técnica • Divisão de Educação Inclusiva."
+      },
+      {
+        id: "1iRUblqpOySojluce8q3_o8FMlfUnGli-",
+        grupo: "equipe",
+        tag: "Equipe DEI",
+        corTag: "text-amber-400",
+        bordaHover: "hover:border-amber-500/60",
+        titulo: "Elane Martins",
+        descricao: "Equipe técnica • Divisão de Educação Inclusiva."
+      },
+      {
+        id: "1sqM9kJLlW1d26GKnq2B5mOr9pjcLGnzP",
+        grupo: "equipe",
+        tag: "Equipe DEI",
+        corTag: "text-emerald-400",
+        bordaHover: "hover:border-emerald-500/60",
+        titulo: "Rose Brito",
+        descricao: "Equipe técnica • Divisão de Educação Inclusiva."
+      },
+      {
+        id: "1lwpcmxJiB1z9gOjjKk-HayejlY8pWvWr",
+        grupo: "eventos",
+        tag: "Celebração DEI",
+        corTag: "text-red-400",
+        bordaHover: "hover:border-red-500/60",
+        titulo: "Confraternização DEI",
+        descricao: "Momento de integração e celebração da equipe técnica."
+      },
+      {
+        id: "1Pdwr2AFv5zGelPvxsgnuB4PIp2bY5T75",
+        grupo: "eventos",
+        tag: "Planejamento CEEI",
+        corTag: "text-amber-400",
+        bordaHover: "hover:border-amber-500/60",
+        titulo: "1ª Reunião de Planejamento CEEI",
+        descricao: "Alinhamento estratégico das ações de Educação Especial."
+      },
+      {
+        id: "18krn9FGPZUs0mW0aNnKzvNKJYepKsMg_",
+        grupo: "eventos",
+        tag: "Planejamento DEI",
+        corTag: "text-emerald-400",
+        bordaHover: "hover:border-emerald-500/60",
+        titulo: "1ª Reunião de Planejamento (02)",
+        descricao: "Construção coletiva e organização das frentes de atuação."
+      },
+      {
+        id: "1Zbty-XFT-yfg-MAMomMxIEwK0Y9W2Rsl",
+        grupo: "eventos",
+        tag: "Planejamento CEEI",
+        corTag: "text-amber-400",
+        bordaHover: "hover:border-amber-500/60",
+        titulo: "1ª Reunião de Planejamento CEEI (03)",
+        descricao: "Debate pedagógico e diretrizes de acompanhamento."
+      },
+      {
+        id: "1rpCjeT9v0_tmmQmcTxZS2QtpRYVYrFln",
+        grupo: "eventos",
+        tag: "Planejamento DEI",
+        corTag: "text-emerald-400",
+        bordaHover: "hover:border-emerald-500/60",
+        titulo: "1ª Reunião de Planejamento (04)",
+        descricao: "Integração da equipe técnica e definição de metas."
+      },
+      {
+        id: "1Lx5NSHGpFMkzuAJK9fddnuKZxJ7Gmt0W",
+        grupo: "eventos",
+        tag: "Planejamento DEI",
+        corTag: "text-red-400",
+        bordaHover: "hover:border-red-500/60",
+        titulo: "1ª Reunião de Planejamento (05)",
+        descricao: "Encaminhamentos e registros gerais do encontro."
+      }
+    ];
+
+    function urlPrincipal(id) {
+      return `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
+    }
+
+    function urlFallback(id) {
+      return `https://lh3.googleusercontent.com/d/${id}=w1200`;
+    }
+
+    function renderizarGaleria(filtro = "todas") {
+      const grid = document.getElementById("galeria-grid");
+      const lista = filtro === "todas" ? fotos : fotos.filter(f => f.grupo === filtro);
+
+      grid.innerHTML = lista.map((foto) => `
+        <div onclick="abrirLightbox('${foto.id}')" class="cursor-pointer group bg-slate-900/70 border border-slate-700/60 rounded-2xl overflow-hidden ${foto.bordaHover} transition-all hover:scale-[1.02] duration-300 shadow-lg">
+          <div class="aspect-[4/3] bg-slate-800 relative overflow-hidden flex items-center justify-center">
+            <img 
+              src="${urlPrincipal(foto.id)}" 
+              alt="${foto.titulo}"
+              loading="lazy"
+              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${urlFallback(foto.id)}';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
+              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+            />
+            <div class="hidden flex-col items-center justify-center text-slate-400 p-4 text-center">
+              <span class="text-3xl mb-1">📸</span>
+              <span class="text-[11px]">Verifique se a foto está pública no Drive</span>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-3">
+              <span class="px-2.5 py-1 rounded-full bg-black/70 text-[11px] text-white font-medium">🔍 Ampliar</span>
+            </div>
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] font-bold ${foto.corTag} uppercase tracking-wider">${foto.tag}</span>
+            <h3 class="text-sm font-bold text-white mt-1">${foto.titulo}</h3>
+            <p class="text-xs text-slate-400 mt-1">${foto.descricao}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filtrarFotos(filtro) {
+      document.querySelectorAll(".btn-filtro").forEach(btn => {
+        if (btn.dataset.filtro === filtro) {
+          btn.className = "btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-red-600 text-white shadow transition";
+        } else {
+          btn.className = "btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition";
+        }
+      });
+      renderizarGaleria(filtro);
+    }
+
+    function abrirLightbox(id) {
+      const foto = fotos.find(f => f.id === id);
+      if (!foto) return;
+
+      const img = document.getElementById("lightbox-img");
+      img.dataset.tried = "";
+      img.src = urlPrincipal(foto.id);
+      img.onerror = function() {
+        if (!this.dataset.tried) {
+          this.dataset.tried = "1";
+          this.src = urlFallback(foto.id);
+        }
+      };
+
+      document.getElementById("lightbox-tag").textContent = foto.tag;
+      document.getElementById("lightbox-titulo").textContent = foto.titulo;
+      document.getElementById("lightbox-desc").textContent = foto.descricao;
+
+      const modal = document.getElementById("lightbox");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function fecharLightbox(event) {
+      if (event && event.target.id !== "lightbox") return;
+      const modal = document.getElementById("lightbox");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharLightbox();
+    });
+
+    renderizarGaleria();
+  </script>
 </body>
 </html>
