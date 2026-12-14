@@ -3,406 +3,516 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Galeria de Fotos DEI — Especial de Natal</title>
+  <title>DEI — Galeria de Ações e Registros</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #0B1329;
-      color: #F8FAFC;
-      margin: 0;
-      padding: 16px;
-      overflow-x: hidden;
+    html, body { width: 100%; margin: 0; padding: 0; overflow-x: hidden; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    .hero-layer {
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
     }
 
-    /* Título festivo de Natal */
-    .natal-title {
-      font-family: 'Mountains of Christmas', cursive, serif;
-      text-shadow: 0 0 10px rgba(239, 68, 68, 0.6), 0 0 20px rgba(245, 158, 11, 0.4);
+    .photo-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+    .photo-card:hover { transform: translateY(-4px); }
+    .photo-card img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .photo-card:hover img { transform: scale(1.04); }
+
+    #lightbox {
+      transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #lbImagemWrapper {
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      will-change: transform, opacity;
+    }
+    #lbBgBlur {
+      transition: background-image 0.5s ease-in-out;
     }
 
-    /* MOLDURA PISCA-PISCA NATALINA */
-    .moldura-natal {
-      position: relative;
-      border: 6px double #1E3A24;
-      border-radius: 24px;
-      padding: 24px;
-      background: #0D1B3E;
-      box-shadow: 
-        0 0 0 4px #062810, 
-        0 0 25px rgba(16, 185, 129, 0.2), 
-        inset 0 0 30px rgba(0, 0, 0, 0.7);
-    }
-
-    /* Cordão de luzes */
-    .cordao-luzes {
-      position: absolute;
-      top: -12px;
-      left: 10px;
-      right: 10px;
-      height: 28px;
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    .cordao-luzes-bottom {
-      position: absolute;
-      bottom: -12px;
-      left: 10px;
-      right: 10px;
-      height: 28px;
-      display: flex;
-      justify-content: space-between;
-      pointer-events: none;
-      z-index: 20;
-    }
-
-    /* Lâmpada do pisca-pisca */
-    .lampada {
-      width: 10px;
-      height: 14px;
-      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-      position: relative;
-      background: #fff;
-      display: inline-block;
-      box-shadow: 0 2px 6px rgba(255,255,255,0.2);
-    }
-
-    /* Soquete da lâmpada */
-    .lampada::before {
-      content: '';
-      position: absolute;
-      top: -3px;
-      left: 2px;
-      width: 6px;
-      height: 4px;
-      background: #111827;
-      border-radius: 2px;
-    }
-
-    /* Ritmos e cores do pisca-pisca */
-    .vermelha { background: #EF4444; animation: piscaVermelho 0.8s infinite alternate; }
-    .verde    { background: #10B981; animation: piscaVerde 1s infinite alternate 0.2s; }
-    .amarela  { background: #F59E0B; animation: piscaAmarela 0.7s infinite alternate 0.4s; }
-    .azul     { background: #3B82F6; animation: piscaAzul 0.9s infinite alternate 0.1s; }
-    .roxa     { background: #8B5CF6; animation: piscaRoxa 1.1s infinite alternate 0.3s; }
-
-    @keyframes piscaVermelho {
-      0% { background: #7F1D1D; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
-      100% { background: #F87171; box-shadow: 0 0 14px #EF4444, 0 0 25px #EF4444; }
-    }
-    @keyframes piscaVerde {
-      0% { background: #064E3B; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
-      100% { background: #34D399; box-shadow: 0 0 14px #10B981, 0 0 25px #10B981; }
-    }
-    @keyframes piscaAmarela {
-      0% { background: #78350F; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
-      100% { background: #FBBF24; box-shadow: 0 0 14px #F59E0B, 0 0 25px #F59E0B; }
-    }
-    @keyframes piscaAzul {
-      0% { background: #1E3A8A; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
-      100% { background: #60A5FA; box-shadow: 0 0 14px #3B82F6, 0 0 25px #3B82F6; }
-    }
-    @keyframes piscaRoxa {
-      0% { background: #4C1D95; box-shadow: 0 0 2px rgba(0,0,0,0.5); }
-      100% { background: #A78BFA; box-shadow: 0 0 14px #8B5CF6, 0 0 25px #8B5CF6; }
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 px-3 py-4 md:px-6 md:py-5">
 
-  <!-- CONTAINER PRINCIPAL COM MOLDURA -->
-  <div class="moldura-natal max-w-7xl mx-auto my-4">
-    
-    <!-- CORDÃO DE PISCA-PISCA SUPERIOR -->
-    <div class="cordao-luzes">
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-    </div>
+  <div class="w-full max-w-[1800px] mx-auto">
 
-    <!-- CABEÇALHO FESTIVO -->
-    <div class="text-center pt-6 pb-4 relative z-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-bold uppercase tracking-wider mb-2">
-        🎄 DEI • SEMEC Teresina
+    <!-- BARRA SUPERIOR -->
+    <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <span class="text-[11px] font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Memória Institucional • DEI SEMEC</span>
+        <h1 class="text-xl md:text-3xl font-extrabold tracking-tight">Galeria de Ações & Registros</h1>
       </div>
-      <h1 class="text-4xl md:text-5xl font-extrabold natal-title text-red-500 mb-2">
-        Galeria de Fotos DEI
-      </h1>
-      <p class="text-sm text-amber-200/90 font-medium">
-        ✨ Registros e Momentos Inclusivos • Celebração & Memórias 2026/2027 🎅
-      </p>
 
-      <!-- FILTROS RÁPIDOS -->
-      <div class="flex flex-wrap justify-center gap-2 mt-5" id="filtros">
-        <button onclick="filtrarFotos('todas')" data-filtro="todas" class="btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-red-600 text-white shadow transition">
-          Todas (11)
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1 sm:w-72">
+          <input type="text" id="campoBusca" oninput="aplicarFiltros()" placeholder="Buscar evento ou legenda..."
+            class="w-full pl-9 pr-3 py-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs md:text-sm focus:border-blue-500 outline-none shadow-xs" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+          </svg>
+        </div>
+
+        <button onclick="recarregarManual()" title="Atualizar Fotos"
+          class="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition cursor-pointer shadow-xs text-sm">
+          🔄
         </button>
-        <button onclick="filtrarFotos('equipe')" data-filtro="equipe" class="btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition">
-          Equipe DEI (5)
-        </button>
-        <button onclick="filtrarFotos('eventos')" data-filtro="eventos" class="btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-emerald-400/50 transition">
-          Eventos & Reuniões (6)
+
+        <button onclick="alternarTema()" title="Alternar Tema"
+          class="p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition cursor-pointer shadow-xs">
+          <span id="iconeTema" class="text-sm">🌙</span>
         </button>
       </div>
     </div>
 
-    <!-- GRADE DE FOTOS (RENDERIZADA AUTOMATICAMENTE) -->
-    <div id="galeria-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-4 mb-4 relative z-10"></div>
+    <!-- HERO CARROSSEL HORIZONTAL -->
+    <div id="heroContainer" onclick="abrirLightboxDoHero()"
+      class="relative w-full h-[280px] sm:h-[380px] md:h-[460px] rounded-3xl overflow-hidden shadow-xl mb-6 bg-slate-900 cursor-pointer group select-none">
+      
+      <div id="heroSlides" class="w-full h-full relative"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent pointer-events-none"></div>
 
-    <!-- CORDÃO DE PISCA-PISCA INFERIOR -->
-    <div class="cordao-luzes-bottom">
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
-      <div class="lampada azul"></div>
-      <div class="lampada roxa"></div>
-      <div class="lampada vermelha"></div>
-      <div class="lampada verde"></div>
-      <div class="lampada amarela"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 md:p-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div class="max-w-3xl">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span id="heroAlbum" class="px-3 py-0.5 rounded-full text-[11px] font-bold bg-blue-600/90 backdrop-blur-md text-white uppercase tracking-wide">Sincronizando</span>
+            <span id="heroData" class="text-xs text-slate-200 font-medium drop-shadow"></span>
+          </div>
+          <h2 id="heroTitulo" class="text-lg sm:text-2xl md:text-3xl font-extrabold text-white leading-tight drop-shadow-sm">Carregando fotos do Google Drive...</h2>
+          <p id="heroDesc" class="text-xs md:text-sm text-slate-200/90 mt-1 line-clamp-2 max-w-2xl">Conectando ao repositório oficial da DEI.</p>
+        </div>
+
+        <div class="flex items-center gap-2.5 self-start md:self-end" onclick="event.stopPropagation()">
+          <button onclick="mudarHero(-1)" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center transition cursor-pointer">❮</button>
+          <button onclick="mudarHero(1)" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-xl border border-white/20 text-white flex items-center justify-center transition cursor-pointer">❯</button>
+        </div>
+      </div>
+
+      <div id="heroDots" class="absolute top-4 right-5 flex gap-1.5" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- BARRA DE FILTROS POR ÁLBUM -->
+    <div class="mb-5 flex items-center justify-between gap-4">
+      <div id="barraAlbuns" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1"></div>
+      <span id="contadorFotos" class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap hidden sm:inline"></span>
+    </div>
+
+    <!-- GRADE DE FOTOS HORIZONTAL (16:10) -->
+    <div id="gridGaleria" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- ESTADO VAZIO / ERRO -->
+    <div id="estadoVazio" class="hidden max-w-md mx-auto text-center py-12">
+      <div class="text-4xl mb-3">📷</div>
+      <h3 id="vazioTitulo" class="font-bold text-lg">Nenhuma foto encontrada</h3>
+      <p id="vazioDesc" class="text-xs text-slate-500 mt-1">Verifique se há imagens na pasta do Google Drive ou limpe o filtro.</p>
+      <button onclick="recarregarManual()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer">Tentar novamente</button>
     </div>
 
   </div>
 
-  <!-- MODAL LIGHTBOX PARA AMPLIAR FOTO -->
-  <div id="lightbox" onclick="fecharLightbox(event)" class="fixed inset-0 bg-black/90 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
-    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
-      <button onclick="fecharLightbox()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/70 text-white hover:bg-red-600 flex items-center justify-center text-lg font-bold transition z-10">
-        ✕
-      </button>
-      <div class="bg-black flex items-center justify-center max-h-[78vh]">
-        <img id="lightbox-img" src="" alt="" class="max-h-[78vh] w-auto object-contain" />
-      </div>
-      <div class="p-4 flex items-center justify-between bg-slate-900 border-t border-slate-800">
-        <div>
-          <span id="lightbox-tag" class="text-[10px] font-bold text-amber-400 uppercase"></span>
-          <h3 id="lightbox-titulo" class="text-base font-bold text-white"></h3>
-          <p id="lightbox-desc" class="text-xs text-slate-400"></p>
+  <!-- LIGHTBOX HORIZONTAL ESTILO GALERIA DO IPHONE -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden opacity-0 bg-black flex flex-col justify-between overflow-hidden select-none">
+    
+    <div id="lbBgBlur" class="absolute inset-0 bg-cover bg-center scale-125 blur-3xl opacity-50 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-black/40 pointer-events-none"></div>
+
+    <!-- Barra Superior Translúcida -->
+    <div class="relative z-20 flex items-center justify-between px-4 py-2.5 md:px-8 md:py-3.5 bg-black/35 backdrop-blur-xl border-b border-white/10 text-white">
+      <div class="flex items-center gap-3 min-w-0">
+        <span id="lbAlbum" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-600/90 flex-shrink-0">Álbum</span>
+        <div class="min-w-0">
+          <h3 id="lbTitulo" class="font-bold text-sm md:text-base leading-tight truncate"></h3>
+          <p id="lbSubtitulo" class="text-[11px] text-slate-300 truncate"></p>
         </div>
       </div>
+
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <span id="lbContador" class="hidden sm:inline text-xs font-medium text-slate-300 mr-2">1 de 10</span>
+        <a id="lbDownload" href="#" target="_blank" download
+          class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-xs font-semibold flex items-center gap-1.5 transition">
+          ⬇ <span class="hidden md:inline">Salvar original</span>
+        </a>
+        <button onclick="fecharLightbox()"
+          class="w-9 h-9 rounded-full bg-white/15 hover:bg-rose-600 text-white font-bold flex items-center justify-center transition cursor-pointer">
+          ✕
+        </button>
+      </div>
     </div>
+
+    <!-- Área Central Ampla na Horizontal -->
+    <div id="lbTouchArea" class="relative z-10 flex-1 flex items-center justify-center w-full px-2 md:px-16 py-2 overflow-hidden">
+      <button onclick="navegarLightbox(-1)"
+        class="hidden md:flex absolute left-5 z-20 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-xl border border-white/15 text-white text-xl items-center justify-center transition cursor-pointer">
+        ❮
+      </button>
+
+      <div id="lbImagemWrapper" class="w-full h-full flex items-center justify-center">
+        <img id="lbImagem" src="" alt=""
+          class="max-h-[72vh] md:max-h-[76vh] max-w-[96vw] md:max-w-[88vw] rounded-2xl shadow-[0_25px_70px_rgba(0,0,0,0.8)] object-contain" />
+      </div>
+
+      <button onclick="navegarLightbox(1)"
+        class="hidden md:flex absolute right-5 z-20 w-12 h-12 rounded-full bg-white/15 hover:bg-white/30 backdrop-blur-xl border border-white/15 text-white text-xl items-center justify-center transition cursor-pointer">
+        ❯
+      </button>
+    </div>
+
+    <!-- Rodapé Estilo iPhone: Legenda + Filmstrip -->
+    <div class="relative z-20 bg-black/45 backdrop-blur-2xl border-t border-white/10 pt-2 pb-3 px-4">
+      <p id="lbDesc" class="text-center text-xs text-slate-200 max-w-4xl mx-auto mb-2 truncate"></p>
+      <div id="lbFilmstrip" class="flex items-center justify-start md:justify-center gap-2 overflow-x-auto no-scrollbar py-1 px-2"></div>
+    </div>
+
   </div>
 
   <script>
-    const fotos = [
-      {
-        id: "1ApXjq2cxr191g0GVAbGXH8b4ra8KlcKF",
-        grupo: "equipe",
-        tag: "Equipe DEI • Coordenação",
-        corTag: "text-amber-400",
-        bordaHover: "hover:border-amber-500/60",
-        titulo: "Thayne Freitas",
-        descricao: "Coordenação de Educação Especial e Inclusiva • SEMEC Teresina."
-      },
-      {
-        id: "1jRVXVyk-23k7BcuNTLjlqpdBL_WNAst7",
-        grupo: "equipe",
-        tag: "Equipe DEI",
-        corTag: "text-emerald-400",
-        bordaHover: "hover:border-emerald-500/60",
-        titulo: "César Dias",
-        descricao: "Equipe técnica e monitoramento • DEI / SEMEC Teresina."
-      },
-      {
-        id: "1nyYKMWBDUzCcPnwuTvsZk3YoymmGDpJ-",
-        grupo: "equipe",
-        tag: "Equipe DEI",
-        corTag: "text-red-400",
-        bordaHover: "hover:border-red-500/60",
-        titulo: "Ana Beatryz",
-        descricao: "Equipe técnica • Divisão de Educação Inclusiva."
-      },
-      {
-        id: "1iRUblqpOySojluce8q3_o8FMlfUnGli-",
-        grupo: "equipe",
-        tag: "Equipe DEI",
-        corTag: "text-amber-400",
-        bordaHover: "hover:border-amber-500/60",
-        titulo: "Elane Martins",
-        descricao: "Equipe técnica • Divisão de Educação Inclusiva."
-      },
-      {
-        id: "1sqM9kJLlW1d26GKnq2B5mOr9pjcLGnzP",
-        grupo: "equipe",
-        tag: "Equipe DEI",
-        corTag: "text-emerald-400",
-        bordaHover: "hover:border-emerald-500/60",
-        titulo: "Rose Brito",
-        descricao: "Equipe técnica • Divisão de Educação Inclusiva."
-      },
-      {
-        id: "1lwpcmxJiB1z9gOjjKk-HayejlY8pWvWr",
-        grupo: "eventos",
-        tag: "Celebração DEI",
-        corTag: "text-red-400",
-        bordaHover: "hover:border-red-500/60",
-        titulo: "Confraternização DEI",
-        descricao: "Momento de integração e celebração da equipe técnica."
-      },
-      {
-        id: "1Pdwr2AFv5zGelPvxsgnuB4PIp2bY5T75",
-        grupo: "eventos",
-        tag: "Planejamento CEEI",
-        corTag: "text-amber-400",
-        bordaHover: "hover:border-amber-500/60",
-        titulo: "1ª Reunião de Planejamento CEEI",
-        descricao: "Alinhamento estratégico das ações de Educação Especial."
-      },
-      {
-        id: "18krn9FGPZUs0mW0aNnKzvNKJYepKsMg_",
-        grupo: "eventos",
-        tag: "Planejamento DEI",
-        corTag: "text-emerald-400",
-        bordaHover: "hover:border-emerald-500/60",
-        titulo: "1ª Reunião de Planejamento (02)",
-        descricao: "Construção coletiva e organização das frentes de atuação."
-      },
-      {
-        id: "1Zbty-XFT-yfg-MAMomMxIEwK0Y9W2Rsl",
-        grupo: "eventos",
-        tag: "Planejamento CEEI",
-        corTag: "text-amber-400",
-        bordaHover: "hover:border-amber-500/60",
-        titulo: "1ª Reunião de Planejamento CEEI (03)",
-        descricao: "Debate pedagógico e diretrizes de acompanhamento."
-      },
-      {
-        id: "1rpCjeT9v0_tmmQmcTxZS2QtpRYVYrFln",
-        grupo: "eventos",
-        tag: "Planejamento DEI",
-        corTag: "text-emerald-400",
-        bordaHover: "hover:border-emerald-500/60",
-        titulo: "1ª Reunião de Planejamento (04)",
-        descricao: "Integração da equipe técnica e definição de metas."
-      },
-      {
-        id: "1Lx5NSHGpFMkzuAJK9fddnuKZxJ7Gmt0W",
-        grupo: "eventos",
-        tag: "Planejamento DEI",
-        corTag: "text-red-400",
-        bordaHover: "hover:border-red-500/60",
-        titulo: "1ª Reunião de Planejamento (05)",
-        descricao: "Encaminhamentos e registros gerais do encontro."
+    const API_URL = 'https://script.google.com/macros/s/AKfycbxTgzWXFQh7BYQAGZg0kA8BKSPSRnd1U7cVV36Fw7EuepMGIcYvzgFnkUJdzGTquCic7g/exec';
+
+    let todasFotos = [];
+    let fotosFiltradas = [];
+    let albumAtual = 'TODOS';
+    let heroIndex = 0;
+    let heroTimer = null;
+    let lightboxIndex = 0;
+
+    async function iniciarGaleria() {
+      document.getElementById('estadoVazio').classList.add('hidden');
+      document.getElementById('heroAlbum').textContent = 'Sincronizando';
+      document.getElementById('heroTitulo').textContent = 'Carregando fotos do Google Drive...';
+      document.getElementById('heroDesc').textContent = 'Conectando ao repositório oficial da DEI.';
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+      try {
+        const resp = await fetch(`${API_URL}?t=${Date.now()}`, {
+          method: 'GET',
+          redirect: 'follow',
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const dados = await resp.json();
+
+        if (dados.status === 'ok' && Array.isArray(dados.fotos) && dados.fotos.length > 0) {
+          todasFotos = dados.fotos;
+          renderizarTudo();
+        } else {
+          mostrarAvisoVazio(
+            'Nenhuma imagem encontrada na pasta do Drive',
+            'Adicione arquivos JPG, PNG ou WEBP na pasta vinculada e clique em atualizar.'
+          );
+        }
+      } catch (e) {
+        clearTimeout(timeoutId);
+        console.error('Erro ao carregar fotos do Drive:', e);
+        mostrarAvisoVazio(
+          'Não foi possível carregar as fotos agora',
+          'Verifique se a pasta no Drive está como "Qualquer pessoa com o link" e clique em Tentar novamente.'
+        );
       }
-    ];
-
-    function urlPrincipal(id) {
-      return `https://drive.google.com/thumbnail?id=${id}&sz=w1200`;
     }
 
-    function urlFallback(id) {
-      return `https://lh3.googleusercontent.com/d/${id}=w1200`;
+    function recarregarManual() {
+      iniciarGaleria();
     }
 
-    function renderizarGaleria(filtro = "todas") {
-      const grid = document.getElementById("galeria-grid");
-      const lista = filtro === "todas" ? fotos : fotos.filter(f => f.grupo === filtro);
+    function mostrarAvisoVazio(titulo, desc) {
+      document.getElementById('heroAlbum').textContent = 'Aviso';
+      document.getElementById('heroTitulo').textContent = titulo;
+      document.getElementById('heroDesc').textContent = desc;
+      document.getElementById('vazioTitulo').textContent = titulo;
+      document.getElementById('vazioDesc').textContent = desc;
+      document.getElementById('estadoVazio').classList.remove('hidden');
+    }
 
-      grid.innerHTML = lista.map((foto) => `
-        <div onclick="abrirLightbox('${foto.id}')" class="cursor-pointer group bg-slate-900/70 border border-slate-700/60 rounded-2xl overflow-hidden ${foto.bordaHover} transition-all hover:scale-[1.02] duration-300 shadow-lg">
-          <div class="aspect-[4/3] bg-slate-800 relative overflow-hidden flex items-center justify-center">
-            <img 
-              src="${urlPrincipal(foto.id)}" 
-              alt="${foto.titulo}"
-              loading="lazy"
-              onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${urlFallback(foto.id)}';}else{this.style.display='none';this.nextElementSibling.classList.remove('hidden');}"
-              class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-            />
-            <div class="hidden flex-col items-center justify-center text-slate-400 p-4 text-center">
-              <span class="text-3xl mb-1">📸</span>
-              <span class="text-[11px]">Verifique se a foto está pública no Drive</span>
-            </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-end p-3">
-              <span class="px-2.5 py-1 rounded-full bg-black/70 text-[11px] text-white font-medium">🔍 Ampliar</span>
-            </div>
+    function renderizarTudo() {
+      gerarBotoesAlbuns();
+      iniciarHero(todasFotos.slice(0, 6));
+      aplicarFiltros();
+    }
+
+    function iniciarHero(destaques) {
+      if (!destaques.length) return;
+      const container = document.getElementById('heroSlides');
+      const dots = document.getElementById('heroDots');
+
+      container.innerHTML = destaques.map((f, i) => `
+        <div class="hero-layer absolute inset-0 w-full h-full ${i === 0 ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}">
+          <img src="${f.url}" alt="" class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-50" />
+          <img src="${f.url}" alt="${f.titulo}" class="relative w-full h-full object-contain md:object-cover object-center" />
+        </div>
+      `).join('');
+
+      dots.innerHTML = destaques.map((_, i) => `
+        <button onclick="irParaHero(${i})" class="hero-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${i === 0 ? 'w-7 bg-blue-500' : 'w-2 bg-white/50'}"></button>
+      `).join('');
+
+      atualizarTextoHero(destaques[0]);
+      clearInterval(heroTimer);
+      if (destaques.length > 1) {
+        heroTimer = setInterval(() => mudarHero(1), 5500);
+      }
+    }
+
+    function mudarHero(direcao) {
+      const destaques = todasFotos.slice(0, 6);
+      if (!destaques.length) return;
+      heroIndex = (heroIndex + direcao + destaques.length) % destaques.length;
+      irParaHero(heroIndex);
+    }
+
+    function irParaHero(idx) {
+      const destaques = todasFotos.slice(0, 6);
+      heroIndex = idx;
+      document.querySelectorAll('.hero-layer').forEach((layer, i) => {
+        layer.className = `hero-layer absolute inset-0 w-full h-full ${i === idx ? 'opacity-100 scale-100' : 'opacity-0 scale-105'}`;
+      });
+      document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        dot.className = `hero-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${i === idx ? 'w-7 bg-blue-500' : 'w-2 bg-white/50'}`;
+      });
+      atualizarTextoHero(destaques[idx]);
+    }
+
+    function atualizarTextoHero(foto) {
+      document.getElementById('heroAlbum').textContent = foto.album;
+      document.getElementById('heroData').textContent = `• ${foto.data}`;
+      document.getElementById('heroTitulo').textContent = foto.titulo;
+      document.getElementById('heroDesc').textContent = foto.descricao;
+    }
+
+    function abrirLightboxDoHero() {
+      const destaques = todasFotos.slice(0, 6);
+      const fotoAtualHero = destaques[heroIndex];
+      if (!fotoAtualHero) return;
+      const idxNaLista = fotosFiltradas.findIndex(f => f.id === fotoAtualHero.id);
+      abrirLightbox(idxNaLista >= 0 ? idxNaLista : 0);
+    }
+
+    function gerarBotoesAlbuns() {
+      const albuns = ['TODOS', ...new Set(todasFotos.map(f => f.album))];
+      const barra = document.getElementById('barraAlbuns');
+
+      barra.innerHTML = albuns.map(alb => {
+        const ativo = alb === albumAtual;
+        const label = alb === 'TODOS' ? `Todas as Fotos (${todasFotos.length})` : alb;
+        return `
+          <button onclick="selecionarAlbum('${alb}')"
+            class="px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+              ativo
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-blue-500'
+            }">
+            ${label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selecionarAlbum(alb) {
+      albumAtual = alb;
+      gerarBotoesAlbuns();
+      aplicarFiltros();
+    }
+
+    function aplicarFiltros() {
+      const termo = document.getElementById('campoBusca').value.toLowerCase().trim();
+      fotosFiltradas = todasFotos.filter(f => {
+        const matchAlbum = albumAtual === 'TODOS' || f.album === albumAtual;
+        const matchTexto = !termo ||
+          f.titulo.toLowerCase().includes(termo) ||
+          f.descricao.toLowerCase().includes(termo) ||
+          f.album.toLowerCase().includes(termo);
+        return matchAlbum && matchTexto;
+      });
+
+      document.getElementById('contadorFotos').textContent = `${fotosFiltradas.length} registro(s)`;
+      const grid = document.getElementById('gridGaleria');
+      const vazio = document.getElementById('estadoVazio');
+
+      if (!fotosFiltradas.length) {
+        grid.innerHTML = '';
+        vazio.classList.remove('hidden');
+        return;
+      }
+
+      vazio.classList.add('hidden');
+      grid.innerHTML = fotosFiltradas.map((f, idx) => `
+        <div onclick="abrirLightbox(${idx})"
+          class="photo-card group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs hover:shadow-xl hover:border-blue-500 cursor-pointer flex flex-col">
+          <div class="relative aspect-[16/10] overflow-hidden bg-slate-200 dark:bg-slate-800">
+            <img src="${f.thumb}" alt="${f.titulo}" loading="lazy" class="w-full h-full object-cover object-center" />
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-900/75 text-white backdrop-blur-md">
+              ${f.album}
+            </span>
           </div>
-          <div class="p-4">
-            <span class="text-[10px] font-bold ${foto.corTag} uppercase tracking-wider">${foto.tag}</span>
-            <h3 class="text-sm font-bold text-white mt-1">${foto.titulo}</h3>
-            <p class="text-xs text-slate-400 mt-1">${foto.descricao}</p>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition line-clamp-2">
+                ${f.titulo}
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${f.descricao}</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] font-medium text-slate-400">
+              <span>📅 ${f.data}</span>
+              <span class="text-blue-600 dark:text-blue-400 font-semibold">Visualizar ↗</span>
+            </div>
           </div>
         </div>
-      `).join("");
+      `).join('');
     }
 
-    function filtrarFotos(filtro) {
-      document.querySelectorAll(".btn-filtro").forEach(btn => {
-        if (btn.dataset.filtro === filtro) {
-          btn.className = "btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-red-600 text-white shadow transition";
-        } else {
-          btn.className = "btn-filtro px-4 py-1.5 rounded-full text-xs font-semibold bg-slate-800/80 text-slate-300 border border-slate-700 hover:border-amber-400/50 transition";
+    // --- LIGHTBOX HORIZONTAL ESTILO GALERIA DO IPHONE ---
+    function abrirLightbox(idx) {
+      lightboxIndex = idx;
+      renderizarFilmstrip();
+      atualizarLightbox(0);
+
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        lb.classList.remove('opacity-0');
+        lb.classList.add('opacity-100');
+      });
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('opacity-100');
+      lb.classList.add('opacity-0');
+      setTimeout(() => {
+        lb.classList.add('hidden');
+        document.body.style.overflow = '';
+      }, 280);
+    }
+
+    function navegarLightbox(dir) {
+      if (!fotosFiltradas.length) return;
+      lightboxIndex = (lightboxIndex + dir + fotosFiltradas.length) % fotosFiltradas.length;
+      atualizarLightbox(dir);
+    }
+
+    function irParaFotoLightbox(idx) {
+      const dir = idx > lightboxIndex ? 1 : -1;
+      lightboxIndex = idx;
+      atualizarLightbox(dir);
+    }
+
+    function atualizarLightbox(direcao = 0) {
+      const f = fotosFiltradas[lightboxIndex];
+      if (!f) return;
+
+      const wrapper = document.getElementById('lbImagemWrapper');
+      const img = document.getElementById('lbImagem');
+      const bgBlur = document.getElementById('lbBgBlur');
+
+      if (direcao !== 0) {
+        wrapper.style.opacity = '0.35';
+        wrapper.style.transform = `translateX(${direcao * 28}px) scale(0.97)`;
+      }
+
+      setTimeout(() => {
+        img.src = f.url;
+        bgBlur.style.backgroundImage = `url('${f.thumb}')`;
+        wrapper.style.opacity = '1';
+        wrapper.style.transform = 'translateX(0) scale(1)';
+      }, direcao !== 0 ? 100 : 0);
+
+      preCarregarVizinhas(lightboxIndex);
+
+      document.getElementById('lbAlbum').textContent = f.album;
+      document.getElementById('lbContador').textContent = `${lightboxIndex + 1} de ${fotosFiltradas.length}`;
+      document.getElementById('lbTitulo').textContent = f.titulo;
+      document.getElementById('lbSubtitulo').textContent = `Registrado em ${f.data}`;
+      document.getElementById('lbDesc').textContent = f.descricao;
+      document.getElementById('lbDownload').href = f.downloadUrl || f.url;
+
+      atualizarDestaqueFilmstrip();
+    }
+
+    function preCarregarVizinhas(idx) {
+      if (fotosFiltradas.length <= 1) return;
+      const prox = fotosFiltradas[(idx + 1) % fotosFiltradas.length];
+      const ant = fotosFiltradas[(idx - 1 + fotosFiltradas.length) % fotosFiltradas.length];
+      [prox, ant].forEach(item => {
+        if (item && item.url) {
+          const preload = new Image();
+          preload.src = item.url;
         }
       });
-      renderizarGaleria(filtro);
     }
 
-    function abrirLightbox(id) {
-      const foto = fotos.find(f => f.id === id);
-      if (!foto) return;
+    function renderizarFilmstrip() {
+      const strip = document.getElementById('lbFilmstrip');
+      strip.innerHTML = fotosFiltradas.map((f, i) => `
+        <button id="thumb-btn-${i}" onclick="irParaFotoLightbox(${i})"
+          class="relative flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer border-2 ${
+            i === lightboxIndex
+              ? 'border-white scale-110 shadow-lg opacity-100 mx-1'
+              : 'border-transparent opacity-50 hover:opacity-85'
+          }">
+          <img src="${f.thumb}" alt="" class="w-full h-full object-cover" />
+        </button>
+      `).join('');
+    }
 
-      const img = document.getElementById("lightbox-img");
-      img.dataset.tried = "";
-      img.src = urlPrincipal(foto.id);
-      img.onerror = function() {
-        if (!this.dataset.tried) {
-          this.dataset.tried = "1";
-          this.src = urlFallback(foto.id);
+    function atualizarDestaqueFilmstrip() {
+      fotosFiltradas.forEach((_, i) => {
+        const btn = document.getElementById(`thumb-btn-${i}`);
+        if (!btn) return;
+        if (i === lightboxIndex) {
+          btn.className = 'relative flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer border-2 border-white scale-110 shadow-lg opacity-100 mx-1';
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          btn.className = 'relative flex-shrink-0 w-12 h-12 md:w-14 md:h-14 rounded-xl overflow-hidden transition-all duration-300 cursor-pointer border-2 border-transparent opacity-50 hover:opacity-85';
         }
-      };
-
-      document.getElementById("lightbox-tag").textContent = foto.tag;
-      document.getElementById("lightbox-titulo").textContent = foto.titulo;
-      document.getElementById("lightbox-desc").textContent = foto.descricao;
-
-      const modal = document.getElementById("lightbox");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      });
     }
 
-    function fecharLightbox(event) {
-      if (event && event.target.id !== "lightbox") return;
-      const modal = document.getElementById("lightbox");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-    }
+    let touchStartX = 0;
+    const touchArea = document.getElementById('lbTouchArea');
+    touchArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    touchArea.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 45) {
+        navegarLightbox(diff < 0 ? 1 : -1);
+      }
+    }, { passive: true });
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") fecharLightbox();
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('lightbox').classList.contains('hidden')) return;
+      if (e.key === 'Escape') fecharLightbox();
+      if (e.key === 'ArrowRight') navegarLightbox(1);
+      if (e.key === 'ArrowLeft') navegarLightbox(-1);
     });
 
-    renderizarGaleria();
+    function alternarTema() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      document.getElementById('iconeTema').textContent = html.classList.contains('dark') ? '☀️' : '🌙';
+    }
+
+    iniciarGaleria();
   </script>
 </body>
 </html>
